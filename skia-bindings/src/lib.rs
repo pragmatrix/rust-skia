@@ -38,6 +38,9 @@ pub use defaults::*;
 
 mod impls;
 
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+mod wasm_constructors;
+
 #[cfg(skia_wasm_libc)]
 mod wasm_libc;
 

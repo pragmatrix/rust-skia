@@ -85,7 +85,9 @@ jpeg-decode = []
 mozjpeg-sys = { version = "2", features = ["with_simd"], optional = true }
 
 # `src/wasm_libc.rs` reads the browser's clock and writes Skia's output to its console.
+# `src/wasm_constructors.rs` runs the constructors of C++ statics from a wasm-bindgen start function.
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+wasm-bindgen = "0.2"
 web-sys = { version = "0.3", features = ["Performance", "console"] }
 
 [build-dependencies]
